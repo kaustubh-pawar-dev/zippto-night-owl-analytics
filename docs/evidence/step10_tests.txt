@@ -43,4 +43,4 @@ tests/test_time_city.py::test_city_variants_are_mapped_and_unknown_is_flagged PA
 tests/test_time_city.py::test_unknown_source_system_stops_the_pipeline PASSED [ 97%]
 tests/test_time_city.py::test_real_normalisation PASSED                  [100%]
 
-======================= 35 passed in 126.89s (0:02:06) ========================
+======================== 35 passed in 88.69s (0:01:28) ========================
