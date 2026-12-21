@@ -1,0 +1,5 @@
+is_night,experiment_group,orders,aov,net_revenue,cm_before_store_cost,cm_after_store_cost,cm_per_order
+False,control,142874,575.95,19553032.8,13578918.8,13578918.8,95.04
+False,free_delivery,144764,576.13,19808904.48,13756476.48,13756476.48,95.03
+True,control,13589,474.54,1686803.29,803518.29,-151791.18,59.13
+True,free_delivery,15754,475.54,1566398.66,542388.66,-563101.87,34.43

@@ -1,0 +1,5 @@
+city,store_nights,orders,orders_per_store_night,cm_per_order,break_even_orders_per_store_night,cm_before_store_cost,store_cost,fully_loaded_cm
+Gurugram,224,5239.0,23.39,44.85,51.28,234978.1,515200.0,-280221.9
+Hyderabad,224,5061.0,22.59,47.12,48.81,238499.58,515200.0,-276700.42
+Mumbai,224,8973.0,40.06,45.08,51.02,404482.13,515200.0,-110717.87
+Bengaluru,224,10070.0,44.96,46.47,49.49,467947.14,515200.0,-47252.86

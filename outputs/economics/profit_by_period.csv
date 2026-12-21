@@ -1,0 +1,4 @@
+is_night,period,orders,aov,net_revenue,cm_before_store_cost,cm_after_store_cost,cm_per_order
+False,post_launch,144383,575.3,19736432.55,13699481.55,13699481.55,94.88
+False,pre_launch,143255,576.79,19625504.72,13635913.72,13635913.72,95.19
+True,post_launch,29343,475.08,3253201.95,1345906.95,-714893.05,45.87
