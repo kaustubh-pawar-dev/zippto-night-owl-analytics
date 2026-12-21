@@ -12,3 +12,10 @@
 - AI mistake: used Tee-Object for evidence without accounting for UTF-16 output in Windows PowerShell.
 - Detected by: AI review before the first commit, confirmed by checking the file's first bytes.
 - Fix: converted the evidence files to UTF-8.
+
+## 2026-12-21, Step 9: deduplication SQL
+- AI mistake 1: the first draft ranked exact copies and order IDs in one pass and silently dropped 561 order IDs.
+- Detected by: AI pre-delivery test comparing removed rows with counts from the Step 7 checks. Reconciliation had passed.
+- AI mistake 2: the first fix used PARTITION BY COLUMNS(*), which did not group identical rows as intended. Reconciliation stopped it.
+- Fix: DISTINCT first, then one row per ID; EXCEPT ALL for the audit; added a check that every order ID survives.
+- The faulty drafts were never run on my machine.
