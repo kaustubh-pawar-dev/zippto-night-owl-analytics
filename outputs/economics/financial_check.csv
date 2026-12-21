@@ -1,0 +1,5 @@
+metric,sql_pipeline,pandas_check,match
+night_orders,29343.0,29343.0,True
+cm_before_store_cost,1345906.95,1345906.95,True
+total_store_cost,2060800.0,2060800.0,True
+fully_loaded_cm,-714893.05,-714893.05,True

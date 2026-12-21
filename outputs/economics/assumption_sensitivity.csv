@@ -1,0 +1,5 @@
+full_cash_refund,charge_cancelled,night_orders,cm_before_store_cost,total_store_cost,fully_loaded_cm
+False,False,29343,1345906.95,2060800.0,-714893.05
+False,True,29343,1264461.95,2060800.0,-796338.05
+True,False,29343,1050288.29,2060800.0,-1010511.71
+True,True,29343,968843.29,2060800.0,-1091956.71
