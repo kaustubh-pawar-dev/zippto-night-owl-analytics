@@ -1,0 +1,6 @@
+metric,sql_pipeline,pandas_check,match
+orders,325642.0,325642.0,True
+gmv,184475817.77,184475817.77,True
+discount,3810105.79,3810105.79,True
+delivery_fee,4779315.0,4779315.0,True
+refund_amount,3374553.45,3374553.45,True

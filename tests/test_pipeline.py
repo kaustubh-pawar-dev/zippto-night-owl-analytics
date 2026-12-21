@@ -21,7 +21,9 @@ def built(tmp_path_factory):
         processed_dir=root / "processed",
         quality_output_dir=root / "out",
     )
-    summary = run_pipeline(settings, root / "data_dictionary.md")
+    summary = run_pipeline(
+        settings, root / "data_dictionary.md", root / "data_quality_report.md"
+    )
     return settings, summary, root
 
 
@@ -66,3 +68,23 @@ def test_dictionary_covers_every_table(built):
     _, _, root = built
     text = (root / "data_dictionary.md").read_text(encoding="utf-8")
     assert text.count("\n## ") == 5
+
+
+def test_independent_check_matches(built):
+    settings, _, _ = built
+    check = pd.read_csv(settings.quality_output_dir / "independent_check.csv")
+    assert len(check) == 5
+    assert check["match"].all()
+
+
+def test_issue_log_reconciles(built):
+    settings, _, root = built
+    log = pd.read_csv(settings.quality_output_dir / "issue_log.csv")
+    log = log.set_index("check_id")
+    removed = log.loc[["DQ01", "DQ02", "DQ11", "DQ07"]]
+
+    assert len(log) == 6
+    assert (removed["rows_before"] - removed["rows_affected"]).equals(
+        removed["rows_after"]
+    )
+    assert (root / "data_quality_report.md").exists()
