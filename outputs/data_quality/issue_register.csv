@@ -1,0 +1,31 @@
+check_id,category,issue,detection_rule,rows_affected,result
+DQ01,duplicates,Exact duplicate order rows,All columns identical; extra copies counted,1133,found
+DQ02,duplicates,Order ID repeated by non-identical rows,Distinct rows minus distinct order IDs,2569,found
+DQ03,duplicates,Order IDs with conflicting business values,"Same ID but customer, store, rider, status, money, minutes or test flag differ",0,not found
+DQ04,city,City spelled differently from the store reference,City value not exactly equal to any stores.city,102359,found
+DQ05,time,Timestamp without timezone marker,created_at does not end in Z,238025,found
+DQ06,time,Unreadable timestamp,TRY_CAST of the first 19 characters fails,0,not found
+DQ07,refunds,Refund rows,Order ID ends in -R,10128,found
+DQ08,refunds,Refund with no original order,No order matches the ID without -R,0,not found
+DQ09,refunds,Refund larger than the original order,Absolute refund GMV above original GMV,0,not found
+DQ10,refunds,"Refund status, ID and sign disagree","REFUNDED status, -R suffix and negative GMV do not all agree",0,not found
+DQ11,test,Test order rows,is_test is true,917,found
+DQ12,integrity,Order customer missing from customers,customer_id not found,917,found
+DQ13,integrity,Non-test order with unknown customer,"As DQ12, excluding test rows",0,not found
+DQ14,integrity,Order store missing from stores,store_id not found,0,not found
+DQ15,integrity,Order rider missing from riders,rider_id not found,0,not found
+DQ16,completeness,Required order field missing,"Any of ID, customer, store, rider, city, time, source, status, GMV, discount, fee, test flag is empty",0,not found
+DQ17,validity,Unexpected order status,"Not DELIVERED, REFUNDED or CANCELLED",0,not found
+DQ18,validity,Non-numeric money value,"GMV, discount or fee cannot be read as a number",0,not found
+DQ19,validity,Negative discount or delivery fee,Value below zero,0,not found
+DQ20,validity,Discount larger than GMV,Non-refund rows only,171,found
+DQ21,operations,Delivery minutes inconsistent with status,"Delivered without minutes, or not delivered with minutes",0,not found
+DQ22,operations,Implausible delivery time,"Minutes at or below 0, or above 120",0,not found
+DQ23,experiment,Customer without assignment,customer_id not in assignments,0,not found
+DQ24,experiment,Assignment for unknown customer,customer_id not in customers,0,not found
+DQ25,experiment,Customer assigned more than once,Rows minus distinct customers,0,not found
+DQ26,experiment,Unexpected experiment group,Not control or free_delivery,0,not found
+DQ27,costs,"Missing, extra or repeated rider cost hour",Hours must be 0 to 23 once each,0,not found
+DQ28,costs,Invalid rider cost,Cost not above zero,0,not found
+DQ29,costs,Invalid cost sheet value,"Missing, not positive, or margin above 1",0,not found
+DQ30,validity,Non-test order with discount larger than GMV,"As DQ20, excluding test rows",0,not found
