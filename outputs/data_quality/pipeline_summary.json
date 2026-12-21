@@ -1,0 +1,11 @@
+{
+  "launch_date": "2026-09-28",
+  "last_order_date": "2026-11-22",
+  "row_counts": {
+    "fact_orders": 325642,
+    "dim_customers": 42000,
+    "dim_stores": 28,
+    "dim_riders": 240,
+    "dim_rider_cost": 24
+  }
+}
