@@ -1,0 +1,338 @@
+{
+  "orders.csv": {
+    "rows": 340249,
+    "exact_duplicate_rows": 1133,
+    "business_key": "order_id",
+    "duplicate_key_rows": 3702,
+    "columns": {
+      "order_id": {
+        "rows": 340249,
+        "missing": 0,
+        "unique": 336547
+      },
+      "customer_id": {
+        "rows": 340249,
+        "missing": 0,
+        "unique": 40403
+      },
+      "store_id": {
+        "rows": 340249,
+        "missing": 0,
+        "unique": 28
+      },
+      "rider_id": {
+        "rows": 340249,
+        "missing": 0,
+        "unique": 240
+      },
+      "city": {
+        "rows": 340249,
+        "missing": 0,
+        "unique": 13,
+        "values": {
+          "Bengaluru": 80300,
+          "Mumbai": 72839,
+          "Gurugram": 42640,
+          "Hyderabad": 42111,
+          "Bombay": 15687,
+          "mumbai": 15577,
+          "bengaluru ": 11624,
+          "Bangalore": 11578,
+          "BLR": 11501,
+          "Gurgaon": 9228,
+          "gurugram": 9088,
+          "hyderabad ": 9041,
+          "Hyd": 9035
+        }
+      },
+      "created_at": {
+        "rows": 340249,
+        "missing": 0,
+        "unique": 333070,
+        "formats": {
+          "9999-99-99 99:99:99": 238025,
+          "9999-99-99T99:99:99Z": 102224
+        },
+        "invalid": 0,
+        "first_date": "2026-08-03",
+        "last_date": "2026-11-23"
+      },
+      "source_system": {
+        "rows": 340249,
+        "missing": 0,
+        "unique": 2,
+        "values": {
+          "app": 238025,
+          "legacy_pos": 102224
+        }
+      },
+      "status": {
+        "rows": 340249,
+        "missing": 0,
+        "unique": 3,
+        "values": {
+          "DELIVERED": 321328,
+          "REFUNDED": 10128,
+          "CANCELLED": 8793
+        }
+      },
+      "gmv": {
+        "rows": 340249,
+        "missing": 0,
+        "unique": 105242,
+        "invalid": 0,
+        "negative": 10128,
+        "min": -3166.67,
+        "p25": 362.63,
+        "median": 501.25,
+        "p75": 685.78,
+        "p99": 1464.26,
+        "max": 4088.4,
+        "mean": 538.1
+      },
+      "discount": {
+        "rows": 340249,
+        "missing": 0,
+        "unique": 5120,
+        "invalid": 0,
+        "negative": 0,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p99": 75.0,
+        "max": 75.0,
+        "mean": 11.35
+      },
+      "delivery_fee": {
+        "rows": 340249,
+        "missing": 0,
+        "unique": 3,
+        "invalid": 0,
+        "negative": 0,
+        "min": 0.0,
+        "p25": 15.0,
+        "median": 15.0,
+        "p75": 15.0,
+        "p99": 25.0,
+        "max": 25.0,
+        "mean": 14.24
+      },
+      "promo_code": {
+        "rows": 340249,
+        "missing": 280899,
+        "unique": 2,
+        "values": {
+          "SAVE15": 53726,
+          "NIGHT15": 5624
+        }
+      },
+      "promised_minutes": {
+        "rows": 340249,
+        "missing": 0,
+        "unique": 2,
+        "invalid": 0,
+        "negative": 0,
+        "min": 10.0,
+        "p25": 10.0,
+        "median": 10.0,
+        "p75": 10.0,
+        "p99": 15.0,
+        "max": 15.0,
+        "mean": 10.48
+      },
+      "delivered_minutes": {
+        "rows": 340249,
+        "missing": 18921,
+        "unique": 24,
+        "invalid": 0,
+        "negative": 0,
+        "min": 4.0,
+        "p25": 7.0,
+        "median": 9.0,
+        "p75": 12.0,
+        "p99": 18.0,
+        "max": 27.0,
+        "mean": 9.44
+      },
+      "is_test": {
+        "rows": 340249,
+        "missing": 0,
+        "unique": 2,
+        "values": {
+          "False": 339332,
+          "True": 917
+        }
+      }
+    }
+  },
+  "customers.csv": {
+    "rows": 42000,
+    "exact_duplicate_rows": 0,
+    "business_key": "customer_id",
+    "duplicate_key_rows": 0,
+    "columns": {
+      "customer_id": {
+        "rows": 42000,
+        "missing": 0,
+        "unique": 42000
+      },
+      "city": {
+        "rows": 42000,
+        "missing": 0,
+        "unique": 4,
+        "values": {
+          "Bengaluru": 14374,
+          "Mumbai": 12641,
+          "Gurugram": 7527,
+          "Hyderabad": 7458
+        }
+      },
+      "signup_date": {
+        "rows": 42000,
+        "missing": 0,
+        "unique": 400,
+        "formats": {
+          "9999-99-99": 42000
+        },
+        "invalid": 0,
+        "first_date": "2025-06-30",
+        "last_date": "2026-08-03"
+      }
+    }
+  },
+  "stores.csv": {
+    "rows": 28,
+    "exact_duplicate_rows": 0,
+    "business_key": "store_id",
+    "duplicate_key_rows": 0,
+    "columns": {
+      "store_id": {
+        "rows": 28,
+        "missing": 0,
+        "unique": 28
+      },
+      "city": {
+        "rows": 28,
+        "missing": 0,
+        "unique": 4,
+        "values": {
+          "Bengaluru": 7,
+          "Mumbai": 7,
+          "Gurugram": 7,
+          "Hyderabad": 7
+        }
+      },
+      "night_enabled": {
+        "rows": 28,
+        "missing": 0,
+        "unique": 2,
+        "values": {
+          "True": 16,
+          "False": 12
+        }
+      }
+    }
+  },
+  "riders.csv": {
+    "rows": 240,
+    "exact_duplicate_rows": 0,
+    "business_key": "rider_id",
+    "duplicate_key_rows": 0,
+    "columns": {
+      "rider_id": {
+        "rows": 240,
+        "missing": 0,
+        "unique": 240
+      },
+      "city": {
+        "rows": 240,
+        "missing": 0,
+        "unique": 4,
+        "values": {
+          "Bengaluru": 60,
+          "Mumbai": 60,
+          "Gurugram": 60,
+          "Hyderabad": 60
+        }
+      }
+    }
+  },
+  "experiment_assignment.csv": {
+    "rows": 42000,
+    "exact_duplicate_rows": 0,
+    "business_key": "customer_id",
+    "duplicate_key_rows": 0,
+    "columns": {
+      "customer_id": {
+        "rows": 42000,
+        "missing": 0,
+        "unique": 42000
+      },
+      "experiment_group": {
+        "rows": 42000,
+        "missing": 0,
+        "unique": 2,
+        "values": {
+          "free_delivery": 21098,
+          "control": 20902
+        }
+      },
+      "assigned_at": {
+        "rows": 42000,
+        "missing": 0,
+        "unique": 1,
+        "formats": {
+          "9999-99-99": 42000
+        },
+        "invalid": 0,
+        "first_date": "2026-09-28",
+        "last_date": "2026-09-28"
+      }
+    }
+  },
+  "cost_rider_by_hour.csv": {
+    "rows": 24,
+    "exact_duplicate_rows": 0,
+    "business_key": "hour",
+    "duplicate_key_rows": 0,
+    "columns": {
+      "hour": {
+        "rows": 24,
+        "missing": 0,
+        "unique": 24,
+        "invalid": 0,
+        "negative": 0,
+        "min": 0.0,
+        "p25": 5.75,
+        "median": 11.5,
+        "p75": 17.25,
+        "p99": 22.77,
+        "max": 23.0,
+        "mean": 11.5
+      },
+      "rider_cost_per_order": {
+        "rows": 24,
+        "missing": 0,
+        "unique": 3,
+        "invalid": 0,
+        "negative": 0,
+        "min": 34.0,
+        "p25": 34.0,
+        "median": 34.0,
+        "p75": 42.0,
+        "p99": 58.0,
+        "max": 58.0,
+        "mean": 39.33
+      }
+    }
+  },
+  "cost_sheet.json": {
+    "keys": {
+      "gross_margin_on_goods": "float",
+      "packaging_cost_per_order": "float",
+      "night_store_cost_per_store_per_night_inr": "float",
+      "notes": "str"
+    }
+  }
+}

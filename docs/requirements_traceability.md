@@ -137,3 +137,4 @@ One step per reply, wait for NEXT, complete code, PowerShell, no placeholders or
 ## Progress log
 
 - 2026-12-21: Steps 1-3 verified (environment, dependencies, configuration, 7 tests passed). No M1-M7 requirement is verified yet.
+- 2026-12-21: Steps 4-6 done (repository, source inventory, column profile). M1.1 has evidence in outputs/data_quality; all other M1-M7 items remain open.
