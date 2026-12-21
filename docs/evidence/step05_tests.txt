@@ -1,0 +1,22 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- <project>\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <project>
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 11 items
+
+tests/test_config.py::test_all_seven_source_files_are_listed PASSED      [  9%]
+tests/test_config.py::test_night_window_boundaries[23-False] PASSED      [ 18%]
+tests/test_config.py::test_night_window_boundaries[0-True] PASSED        [ 27%]
+tests/test_config.py::test_night_window_boundaries[3-True] PASSED        [ 36%]
+tests/test_config.py::test_night_window_boundaries[4-False] PASSED       [ 45%]
+tests/test_config.py::test_paths_stay_inside_the_project PASSED          [ 54%]
+tests/test_config.py::test_invalid_night_window_is_rejected PASSED       [ 63%]
+tests/test_ingestion.py::test_inventory_counts_rows_and_ignores_extra_entries PASSED [ 72%]
+tests/test_ingestion.py::test_missing_source_file_is_an_error PASSED     [ 81%]
+tests/test_ingestion.py::test_unexpected_columns_are_an_error PASSED     [ 90%]
+tests/test_ingestion.py::test_real_dataset_shape PASSED                  [100%]
+
+============================= 11 passed in 6.60s ==============================

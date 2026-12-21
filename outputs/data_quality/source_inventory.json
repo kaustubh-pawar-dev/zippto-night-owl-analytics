@@ -1,0 +1,90 @@
+[
+  {
+    "file": "orders.csv",
+    "bytes": 36922116,
+    "sha256": "edc4f4fe34450a0651fdc2e34a60a2aca5d440c7de36e5461391f58b191b643a",
+    "rows": 340249,
+    "columns": [
+      "order_id",
+      "customer_id",
+      "store_id",
+      "rider_id",
+      "city",
+      "created_at",
+      "source_system",
+      "status",
+      "gmv",
+      "discount",
+      "delivery_fee",
+      "promo_code",
+      "promised_minutes",
+      "delivered_minutes",
+      "is_test"
+    ]
+  },
+  {
+    "file": "customers.csv",
+    "bytes": 1172579,
+    "sha256": "27f8a912c85715843d158ba13d9fd1bff4f69c5de262e88b216a5da3da02323a",
+    "rows": 42000,
+    "columns": [
+      "customer_id",
+      "city",
+      "signup_date"
+    ]
+  },
+  {
+    "file": "stores.csv",
+    "bytes": 628,
+    "sha256": "1cb786716e2d85a68eefa7f1b2af90df827f821b33f6dbe6423703759534adfc",
+    "rows": 28,
+    "columns": [
+      "store_id",
+      "city",
+      "night_enabled"
+    ]
+  },
+  {
+    "file": "riders.csv",
+    "bytes": 4094,
+    "sha256": "08f1467ad0ae74ebe0b993a83b5646badde1343a4dbf73bbf1af531f36f2bfa9",
+    "rows": 240,
+    "columns": [
+      "rider_id",
+      "city"
+    ]
+  },
+  {
+    "file": "experiment_assignment.csv",
+    "bytes": 1260629,
+    "sha256": "93f293de82d980d78f0d2a9793a25604db3c3939819ba5575467c3433e50a721",
+    "rows": 42000,
+    "columns": [
+      "customer_id",
+      "experiment_group",
+      "assigned_at"
+    ]
+  },
+  {
+    "file": "cost_rider_by_hour.csv",
+    "bytes": 208,
+    "sha256": "4f8ba6517b8b0ee5b9c973fd2251528237cc6de68f49ccd79a35f2b010ec9340",
+    "rows": 24,
+    "columns": [
+      "hour",
+      "rider_cost_per_order"
+    ]
+  },
+  {
+    "file": "cost_sheet.json",
+    "bytes": 324,
+    "sha256": "fc6edd8559a59e517c8d1db386a632f9e3e6b2519b9c3c671a541ebe90a920e7",
+    "rows": null,
+    "columns": [
+      "gross_margin_on_goods",
+      "packaging_cost_per_order",
+      "night_store_cost_per_store_per_night_inr",
+      "notes"
+    ]
+  }
+]
