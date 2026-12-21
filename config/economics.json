@@ -1,0 +1,4 @@
+{
+  "refund_treatment": "margin_on_refunded_goods",
+  "charge_fulfilment_on_cancelled": false
+}
