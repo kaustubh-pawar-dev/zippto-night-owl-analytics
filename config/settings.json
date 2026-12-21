@@ -1,0 +1,23 @@
+{
+  "paths": {
+    "raw_zip": "data/raw/zippto_night_owl_v1.zip",
+    "raw_dir": "data/raw/extracted",
+    "processed_dir": "data/processed",
+    "quality_output_dir": "outputs/data_quality"
+  },
+  "raw_files": [
+    "orders.csv",
+    "customers.csv",
+    "stores.csv",
+    "riders.csv",
+    "experiment_assignment.csv",
+    "cost_rider_by_hour.csv",
+    "cost_sheet.json"
+  ],
+  "business_timezone": "Asia/Kolkata",
+  "night_window": {
+    "start_hour": 0,
+    "end_hour": 4
+  },
+  "random_seed": 42
+}

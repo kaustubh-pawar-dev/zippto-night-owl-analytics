@@ -1,0 +1,16 @@
+# Environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Data: kept local until redistribution permission is confirmed
+data/
+*.zip
+*.duckdb
