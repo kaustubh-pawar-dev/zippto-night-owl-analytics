@@ -1,0 +1,25 @@
+{
+  "source_utc_offset_minutes": {
+    "app": 330,
+    "legacy_pos": 0
+  },
+  "city_aliases": {
+    "bengaluru": "Bengaluru",
+    "bangalore": "Bengaluru",
+    "blr": "Bengaluru",
+    "mumbai": "Mumbai",
+    "bombay": "Mumbai",
+    "gurugram": "Gurugram",
+    "gurgaon": "Gurugram",
+    "hyderabad": "Hyderabad",
+    "hyd": "Hyderabad"
+  },
+  "hour_bands": [
+    {"label": "00-04 Night", "start": 0, "end": 4},
+    {"label": "04-08 Early", "start": 4, "end": 8},
+    {"label": "08-12 Morning", "start": 8, "end": 12},
+    {"label": "12-17 Afternoon", "start": 12, "end": 17},
+    {"label": "17-22 Evening", "start": 17, "end": 22},
+    {"label": "22-24 Late", "start": 22, "end": 24}
+  ]
+}

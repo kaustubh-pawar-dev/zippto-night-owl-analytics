@@ -1,0 +1,5 @@
+app_read_as,legacy_read_as,pairs,matching_pairs
+IST,UTC,1547,1547
+IST,IST,1547,0
+UTC,IST,1547,0
+UTC,UTC,1547,0
