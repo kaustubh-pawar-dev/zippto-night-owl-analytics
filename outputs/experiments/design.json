@@ -1,0 +1,41 @@
+{
+  "randomisation_unit": "customer",
+  "assigned_customers": 42000,
+  "customer_rows": 42000,
+  "unassigned_customers": 0,
+  "duplicate_assignments": 0,
+  "unexpected_groups": [],
+  "assignment_dates": [
+    "2026-09-28"
+  ],
+  "latest_signup": "2026-08-03",
+  "signed_up_after_assignment": 0,
+  "pre_window": [
+    "2026-08-03",
+    "2026-09-27"
+  ],
+  "experiment_window": [
+    "2026-09-28",
+    "2026-11-22"
+  ],
+  "experiment_weeks": 8,
+  "customers_with_pre_launch_orders": 36244,
+  "customers_with_post_launch_orders": 37580,
+  "customers_with_post_launch_night_orders": 8968,
+  "customers_never_ordering": 1666,
+  "sample_ratio": {
+    "control": 20902,
+    "free_delivery": 21098,
+    "treatment_share": 0.5023,
+    "p_value": 0.3389,
+    "alarm": false
+  },
+  "exposure": {
+    "night_orders": 30596,
+    "treatment_night_orders_not_waived": 0,
+    "control_night_orders_waived": 0,
+    "customers_with_mixed_night_fees": 0,
+    "day_orders_waived": 0,
+    "pre_launch_night_orders": 0
+  }
+}
