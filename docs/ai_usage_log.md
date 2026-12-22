@@ -19,3 +19,9 @@
 - AI mistake 2: the first fix used PARTITION BY COLUMNS(*), which did not group identical rows as intended. Reconciliation stopped it.
 - Fix: DISTINCT first, then one row per ID; EXCEPT ALL for the audit; added a check that every order ID survives.
 - The faulty drafts were never run on my machine.
+
+## 2026-12-21, Step 21: baseline balance test
+- AI mistake: the first draft of the combined balance test left out the "ordered before launch" column. It gave p = 0.066, which looked fine and hid an imbalance.
+- Detected by: investigating why that single column had p = 0.0017 and re-running the joint test with it included (p = 0.0009).
+- Fix: included the column, added a Holm correction and a permutation check over all nine comparisons.
+- Human judgment: deciding to report the imbalance and adjust for it, instead of saying "randomisation passed".

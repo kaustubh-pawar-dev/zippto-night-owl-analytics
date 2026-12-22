@@ -1,0 +1,16 @@
+answer,sql,pandas_check,match
+Q1 delivered orders,316981,316981,True
+Q2 net GMV by city (ranked),"{'Bengaluru': 32123771.74, 'Mumbai': 29164027.49, 'Gurugram': 17017372.66, 'Hyderabad': 16815852.52}","{'Bengaluru': 32123771.74, 'Mumbai': 29164027.49, 'Gurugram': 17017372.66, 'Hyderabad': 16815852.52}",True
+Q3 night share %,16.89,16.89,True
+Q4 AOV,"{'night': 475.08, 'day': 575.3}","{'night': np.float64(475.08), 'day': np.float64(575.3)}",True
+Q5 on-time %,"{'night': 80.31, 'day': 66.58}","{'night': np.float64(80.31), 'day': np.float64(66.58)}",True
+Q6 CM per order,"{'night': -21.52, 'day': 97.17}","{'night': np.float64(-21.52), 'day': np.float64(97.17)}",True
+Q6 CM per order after refunds,"{'night': -24.36, 'day': 94.88}","{'night': np.float64(-24.36), 'day': np.float64(94.88)}",True
+Q7 most negative city,Hyderabad,Hyderabad,True
+Q7 CM per night order,"{'Hyderabad': -52.14, 'Gurugram': -50.65, 'Mumbai': -9.41, 'Bengaluru': -1.77}","{'Hyderabad': -52.14, 'Gurugram': -50.65, 'Mumbai': -9.41, 'Bengaluru': -1.77}",True
+Q8 night repeat %,85.72,85.72,True
+Q9 refund rate %,"{'night': 2.72, 'day': 1.81}","{'night': np.float64(2.72), 'day': np.float64(1.81)}",True
+Q10 duplicate rows removed,3702,3702,True
+Q11 UTC raw rows,102224,102224,True
+Q12 night orders per user,"{'control': 0.6501, 'free_delivery': 0.7467}","{'control': 0.6501, 'free_delivery': 0.7467}",True
+Q12 lift %,14.85,14.86,True

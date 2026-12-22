@@ -1,0 +1,10 @@
+metric,control,free_delivery,std_difference,p_value,flag,p_holm
+"Delivered orders per customer, 8 pre-launch weeks",3.4141,3.4076,-0.0021,0.8257,False,1.0
+"GMV per customer, pre-launch (INR)",1972.9106,1961.7794,-0.0061,0.5337,False,1.0
+"Contribution margin per customer, pre-launch (INR)",325.9711,323.3703,-0.0083,0.3934,False,1.0
+Days from signup to assignment,256.5688,253.6172,-0.0255,0.0088,False,0.0704
+Placed at least one pre-launch order,0.8577,0.8682,0.0306,0.0017,False,0.0153
+Share in Bengaluru,0.3406,0.3439,0.0069,0.4784,False,1.0
+Share in Gurugram,0.1817,0.1767,-0.0129,0.1852,False,1.0
+Share in Hyderabad,0.1785,0.1767,-0.0048,0.6203,False,1.0
+Share in Mumbai,0.2992,0.3027,0.0077,0.4311,False,1.0

@@ -11,7 +11,7 @@ Rows before and after refer to the stage where each fix is applied.
 | DQ01 | Exact duplicate order rows | All columns identical; extra copies counted | 1133 | Keep one copy | 340249 | 339116 | Signed GMV would be overstated by INR 600,910.06 |
 | DQ02 | Order ID repeated by non-identical rows | Distinct rows minus distinct order IDs | 2569 | Keep one row per order ID, preferring app | 339116 | 336547 | Signed GMV would be overstated by INR 1,385,974.88 |
 | DQ04 | City spelled differently from the store reference | City value not exactly equal to any stores.city | 102359 | Map spellings to four cities | 340249 | 340249 | City results would be split across spellings |
-| DQ05 | Timestamp without timezone marker | created_at does not end in Z | 238025 | Read app as IST and legacy_pos as UTC | 340249 | 340249 | Reading UTC as local would mis-flag night for 16,180 unique legacy orders |
+| DQ05 | Timestamp without timezone marker | created_at does not end in Z | 238025 | Read app as IST and legacy_pos as UTC | 340249 | 340249 | Reading UTC as local would mis-flag night for 16,167 unique legacy orders |
 | DQ11 | Test order rows | is_test is true | 900 | Exclude and keep an audit copy | 336547 | 335647 | 900 fake orders carrying INR 10,664.77 of discounts |
 | DQ07 | Refund rows | Order ID ends in -R | 10005 | Attach to the original order | 335647 | 325642 | INR 3,374,553.45 refunded; rows would inflate order counts |
 
