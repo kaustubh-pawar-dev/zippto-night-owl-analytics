@@ -140,3 +140,5 @@ One step per reply, wait for NEXT, complete code, PowerShell, no placeholders or
 - 2026-12-21: Steps 4-6 done (repository, source inventory, column profile). M1.1 has evidence in outputs/data_quality; all other M1-M7 items remain open.
 
 - 2026-12-21: Steps 1-16 verified from GitHub (commit c00d141, 57 tests). Dataset v1.1 confirmed identical to v1. Official 12 questions received. Steps 17-18 add q01-q12 SQL, an independent pandas check and docs/business_answers.md (M3 pending final report table).
+
+- 2026-12-22: Steps 17-24 verified from GitHub (commit ebcfba8, 85 tests). Step 25 finds the night-order uplift fades from +36.6% in week 1 to about 0% in week 8; the earlier 8-week average (+14.9%) must be reported with this caveat, including the Q12 caveat in docs/business_answers.md.
