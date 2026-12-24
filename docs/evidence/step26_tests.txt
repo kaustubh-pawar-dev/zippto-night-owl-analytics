@@ -1,0 +1,15 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- <project>\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <project>
+configfile: pytest.ini
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 5 items
+
+tests/test_robustness.py::test_relative_lift_is_undefined_for_a_non_positive_baseline PASSED [ 20%]
+tests/test_robustness.py::test_refund_rules_restate_margin_by_hand PASSED [ 40%]
+tests/test_robustness.py::test_cancelled_orders_cost_rider_plus_packaging_and_ignore_delivered_ones PASSED [ 60%]
+tests/test_robustness.py::test_winsorising_caps_only_the_extreme_customers PASSED [ 80%]
+tests/test_robustness.py::test_real_robustness PASSED                    [100%]
+
+======================== 5 passed in 188.85s (0:03:08) ========================

@@ -25,3 +25,8 @@
 - Detected by: investigating why that single column had p = 0.0017 and re-running the joint test with it included (p = 0.0009).
 - Fix: included the column, added a Holm correction and a permutation check over all nine comparisons.
 - Human judgment: deciding to report the imbalance and adjust for it, instead of saying "randomisation passed".
+
+## 2026-12-22, Step 26: robustness scenario for the timezone assumption
+- AI mistake: the first draft kept whichever raw timestamp appeared first in the file for orders logged by both systems (1,547 orders). Which row came first can differ between machines.
+- Detected by: the same scenario gave 13.54% on my machine and 13.51% on the reviewer's copy; tracing the difference found the order-dependent step.
+- Fix: sort by order, source system and timestamp first, so the app record is kept, matching the pipeline. Shuffling the rows no longer changes the result.
