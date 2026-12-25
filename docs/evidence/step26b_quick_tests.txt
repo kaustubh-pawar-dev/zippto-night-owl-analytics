@@ -1,0 +1,11 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- <project>\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <project>
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 96 items / 23 deselected / 73 selected
+
+tests/test_balance.py::test_standardised_difference_by_hand PASSED       [  1%]
+tests/test_balance.py::test_omnibus_test_is_calm_for_random_labels_and_loud_for_imbalance PASSED [  2%]
