@@ -1,0 +1,5 @@
+{
+  "pseudonym_salt": "zippto-night-owl-dashboard-v1",
+  "output_dir": "dashboard_data",
+  "max_total_megabytes": 15
+}

@@ -1,0 +1,20 @@
+{
+  "reconciliation": {
+    "orders": 325642,
+    "gmv": 184475817.77,
+    "contribution_margin": 28681302.23,
+    "night_orders": 30596
+  },
+  "megabytes": {
+    "dash_cube": 2.24,
+    "dash_store_night": 0.02,
+    "dash_customer_band": 3.8,
+    "dash_night_orders": 0.88
+  },
+  "rows": {
+    "dash_cube": 110852,
+    "dash_store_night": 896,
+    "dash_customer_band": 287242,
+    "dash_night_orders": 30596
+  }
+}
