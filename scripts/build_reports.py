@@ -50,10 +50,10 @@ def memo_blocks() -> list:
             f"Losses are concentrated: Hyderabad {city['Hyderabad']:.2f} and Gurugram "
             f"{city['Gurugram']:.2f} INR per night order, against Mumbai {city['Mumbai']:.2f} and "
             f"Bengaluru {city['Bengaluru']:.2f}. Break-even needs about "
-            f"{even['break_even_orders_per_store_night']:.0f} night orders per store per night; "
+            f"{even['break_even_orders_per_store_night']:.0f} night orders per store per night once refunded margin is also deducted; "
             f"the average is {even['orders_per_store_night']:.0f}.",
             f"Free delivery raised night orders per user by {answers['Q12 lift %']}% on average, "
-            f"but the lift was about zero by week 8 and total margin per assigned customer fell "
+            f"but the lift was about zero by week 8 and total margin per assigned customer (after refunds, before store cost) fell "
             f"{-margin_change:.2f}%.",
         ]),
         ("h2", "Actions"),

@@ -5,8 +5,8 @@ Decision requested: change night delivery. Do not keep it as it is. Basis: 28 Se
 ## Evidence
 
 - A night order loses INR 21.52 of contribution margin; a day order makes INR 97.17. Night delivery lost INR 631,513 in total.
-- Losses are concentrated: Hyderabad -52.14 and Gurugram -50.65 INR per night order, against Mumbai -9.41 and Bengaluru -1.77. Break-even needs about 50 night orders per store per night; the average is 33.
-- Free delivery raised night orders per user by 14.85% on average, but the lift was about zero by week 8 and total margin per assigned customer fell 2.14%.
+- Losses are concentrated: Hyderabad -52.14 and Gurugram -50.65 INR per night order, against Mumbai -9.41 and Bengaluru -1.77. Break-even needs about 50 night orders per store per night once refunded margin is also deducted; the average is 33.
+- Free delivery raised night orders per user by 14.85% on average, but the lift was about zero by week 8 and total margin per assigned customer (after refunds, before store cost) fell 2.14%.
 
 ## Actions
 

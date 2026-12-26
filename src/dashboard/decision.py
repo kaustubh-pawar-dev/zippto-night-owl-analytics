@@ -68,7 +68,7 @@ def render(cube: pd.DataFrame, night: pd.DataFrame) -> None:
     st.dataframe(view.round(2), hide_index=True, width="stretch")
     break_even = pd.read_csv(OUTPUTS / "economics" / "profit_break_even.csv").iloc[0]
     st.write(f"Break-even needs about {break_even['break_even_orders_per_store_night']:.0f} night "
-             f"orders per store per night; the average is {break_even['orders_per_store_night']:.0f}.")
+             f"orders per store per night once refunded margin is also deducted; the average is {break_even['orders_per_store_night']:.0f}.")
     st.subheader("What could make this wrong")
     st.markdown(f"""
 - Night service may bring daytime orders. The experiment compares free with paid delivery,
