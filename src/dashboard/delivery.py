@@ -18,7 +18,7 @@ def render(cube: pd.DataFrame, night: pd.DataFrame) -> None:
         cards = [("Night orders", f"{len(night):,}"),
                  ("Average delivery minutes", f"{night['delivered_minutes'].mean():.1f}"),
                  ("Average promised minutes", f"{night['promised_minutes'].mean():.1f}"),
-                 ("Late night orders", f"{100 * late.mean():.2f}%")]
+                 ("Night orders delivered late", f"{100 * late.mean():.2f}%")]
         for column, (label, value) in zip(st.columns(4), cards):
             column.metric(label, value)
 

@@ -25,6 +25,13 @@ def repeat_summary(band: pd.DataFrame) -> dict:
             "night_counts": night}
 
 
+def frequency_chart(table: pd.DataFrame):
+    chart = px.bar(table, x="Night orders per customer", y="Customers")
+    # A numeric axis would silently drop the text bucket "5 or more".
+    chart.update_xaxes(type="category", categoryorder="array", categoryarray=BUCKETS)
+    return chart
+
+
 def render(band: pd.DataFrame) -> None:
     st.title("Customer Behaviour")
     st.caption("Customers with at least one delivered order in the selection. The repeat rate "
@@ -52,6 +59,6 @@ def render(band: pd.DataFrame) -> None:
         spread = (counts.clip(upper=5).value_counts().reindex(range(1, 6), fill_value=0))
         table = pd.DataFrame({"Night orders per customer": BUCKETS, "Customers": spread.values})
         st.subheader("How often night customers order")
-        st.plotly_chart(px.bar(table, x="Night orders per customer", y="Customers"), width="stretch")
+        st.plotly_chart(frequency_chart(table), width="stretch")
         st.download_button("Download this distribution (CSV)", table.to_csv(index=False),
                            "night_frequency.csv", "text/csv")
