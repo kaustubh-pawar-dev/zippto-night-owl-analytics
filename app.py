@@ -1,7 +1,9 @@
 """Zippto Night Owl dashboard. Run: streamlit run app.py"""
+from collections.abc import Callable
+
 import streamlit as st
 
-from src.dashboard import executive
+from src.dashboard import economics, executive, experiment
 from src.dashboard.metrics import apply_filters, load_tables
 
 st.set_page_config(page_title="Zippto Night Owl", page_icon="🌙", layout="wide")
@@ -36,12 +38,24 @@ with st.sidebar:
     }
 
 
-def overview() -> None:
+def filtered(render: Callable) -> None:
     selected = apply_filters(cube, filters)
     if selected.empty:
         st.warning("No delivered orders match these filters.")
         return
-    executive.render(selected, apply_filters(night, filters))
+    render(selected, apply_filters(night, filters))
 
 
-st.navigation([st.Page(overview, title="Executive Overview", default=True)]).run()
+def overview() -> None:
+    filtered(executive.render)
+
+
+def unit_economics() -> None:
+    filtered(economics.render)
+
+
+st.navigation([
+    st.Page(overview, title="Executive Overview", default=True),
+    st.Page(unit_economics, title="Unit Economics"),
+    st.Page(experiment.render, title="Experiment Intelligence", url_path="experiment"),
+]).run()
