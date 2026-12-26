@@ -14,13 +14,13 @@ Status values: NS = not started, IP = in progress, V = verified (needs evidence 
 | M2 unit economics | outputs/economics, financial_check.csv, Unit Economics page | Verified |
 | M3 twelve questions | docs/business_answers.md, answer_check.csv, Business Questions page | Verified |
 | M4 experiment | outputs/experiments, Experiment Intelligence page | Verified |
-| M5 dashboard | Live URL, docs/evidence | Deployed; final incognito check of all 8 pages pending |
-| M6 CFO memo | reports/CFO_memo.pdf (one page) | Implemented; awaiting your review |
-| M7 AI judgment | reports/AI_judgment_report.pdf | Implemented; awaiting your review |
-| Full report | reports/Zippto_report.pdf | Implemented; shorter than the 23-section plan in row D1 |
+| M5 dashboard | Live URL, docs/evidence | Verified: all 8 pages locally and in live incognito. Open: live CSV download, phone layout. Not built: date, store, night/day and status filters; order-level drill-down |
+| M6 CFO memo | reports/CFO_memo.pdf (one page) | Verified |
+| M7 AI judgment | reports/AI_judgment_report.pdf | Verified; personal-contribution statements confirmed by the author |
+| Full report | reports/Zippto_report.md | Verified public access; shorter than the 23-section plan in row D1 |
 | Bonus B1-B3 | none | Not started |
 | CI workflow (T2) | none | Not started |
-| Submission description and final audit | none | Not started |
+| Submission description and final audit | Final audit checks | In progress: description drafted; audit checks D1-D8 done; portal brief not checked |
 
 The detailed rows below are the original plan. Where the two differ, this table is current.
 O1 is resolved (the official questions were received). O2 is still open.

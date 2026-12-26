@@ -4,7 +4,7 @@ Are midnight-to-4 AM grocery orders making or losing money?
 
 **Live dashboard:** https://zippto-night-owl-analytics-2tqxtnhideyjhfr8pfd5w7.streamlit.app/
 
-**Reports:** [CFO memo](reports/CFO_memo.pdf) · [Full report](reports/Zippto_report.pdf) · [AI judgment report](reports/AI_judgment_report.pdf)
+**Reports:** [CFO memo](reports/CFO_memo.pdf) · [Full report](reports/Zippto_report.md) · [AI judgment report](reports/AI_judgment_report.pdf)
 
 ## Findings (28 September to 22 November 2026, delivered orders)
 
