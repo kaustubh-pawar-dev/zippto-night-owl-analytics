@@ -3,7 +3,7 @@ from collections.abc import Callable
 
 import streamlit as st
 
-from src.dashboard import economics, executive, experiment
+from src.dashboard import customers, delivery, economics, executive, experiment, quality
 from src.dashboard.metrics import apply_filters, load_tables
 
 st.set_page_config(page_title="Zippto Night Owl", page_icon="🌙", layout="wide")
@@ -11,11 +11,13 @@ st.set_page_config(page_title="Zippto Night Owl", page_icon="🌙", layout="wide
 
 @st.cache_data(show_spinner="Loading order data...")
 def cached_tables():
-    return load_tables()
+    cube, night = load_tables()
+    launch = cube.loc[cube["period"] == "post_launch", "order_date"].min()
+    return cube, night, customers.load_band(launch)
 
 
 try:
-    cube, night = cached_tables()
+    cube, night, band = cached_tables()
 except (OSError, KeyError, ValueError) as error:
     st.error(f"Could not load the dashboard data: {error}")
     st.stop()
@@ -46,6 +48,18 @@ def filtered(render: Callable) -> None:
     render(selected, apply_filters(night, filters))
 
 
+def customer_behaviour() -> None:
+    selected = apply_filters(band, filters)
+    if selected.empty:
+        st.warning("No delivered orders match these filters.")
+        return
+    customers.render(selected)
+
+
+def delivery_operations() -> None:
+    filtered(delivery.render)
+
+
 def overview() -> None:
     filtered(executive.render)
 
@@ -58,4 +72,7 @@ st.navigation([
     st.Page(overview, title="Executive Overview", default=True),
     st.Page(unit_economics, title="Unit Economics"),
     st.Page(experiment.render, title="Experiment Intelligence", url_path="experiment"),
+    st.Page(customer_behaviour, title="Customer Behaviour"),
+    st.Page(delivery_operations, title="Delivery Operations"),
+    st.Page(quality.render, title="Data Quality", url_path="data_quality"),
 ]).run()
