@@ -14,6 +14,15 @@ def read(name: str) -> pd.DataFrame:
     return pd.read_csv(OUTPUTS / f"{name}.csv")
 
 
+def readable_p(table: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
+    """Show tiny p-values as "<0.0001" instead of long rows of zeros. Display only."""
+    table = table.copy()
+    for column in columns:
+        table[column] = table[column].map(
+            lambda p: "" if pd.isna(p) else "<0.0001" if p < 0.0001 else f"{p:.4f}")
+    return table
+
+
 def render() -> None:
     st.title("Experiment Intelligence")
     st.caption("Free night delivery against control, 28 Sep to 22 Nov 2026. These are full-experiment "
@@ -56,7 +65,7 @@ def render() -> None:
                      "lift_ci_high", "p_holm", "verdict"]]
     table.columns = ["Metric", "Control", "Free delivery", "Lift %", "Low %", "High %",
                      "Adjusted p", "Verdict"]
-    st.dataframe(table, hide_index=True, width="stretch")
+    st.dataframe(readable_p(table, ["Adjusted p"]), hide_index=True, width="stretch")
     st.caption("Margin figures here are after refunds and before night store cost.")
     st.download_button("Download results (CSV)", table.to_csv(index=False),
                        "experiment_results.csv", "text/csv")
@@ -65,6 +74,6 @@ def render() -> None:
     st.write(f"Joint balance test p = {omnibus['p_value'].iloc[0]:.4f}, so the groups were not "
              "perfectly alike. Check the standardised differences below: each is small. "
              "The adjusted estimate for pre-launch behaviour is in the robustness table.")
-    st.dataframe(balance, hide_index=True, width="stretch")
+    st.dataframe(readable_p(balance, ["p_value", "p_holm"]), hide_index=True, width="stretch")
     st.subheader("Robustness checks")
-    st.dataframe(read("robustness"), hide_index=True, width="stretch")
+    st.dataframe(readable_p(read("robustness"), ["p_value"]), hide_index=True, width="stretch")

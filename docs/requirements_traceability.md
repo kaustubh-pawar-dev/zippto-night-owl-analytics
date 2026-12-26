@@ -6,6 +6,25 @@ Source: the master prompt. The official portal brief has not been checked yet.
 Status values: NS = not started, IP = in progress, V = verified (needs evidence that you ran), BL = blocked.
 "Ev" = evidence file or link that must exist before a row can be V.
 
+## Status on 26 December 2026
+
+| Area | Evidence | Status |
+|---|---|---|
+| M1 data quality | outputs/data_quality, Data Quality page | Verified |
+| M2 unit economics | outputs/economics, financial_check.csv, Unit Economics page | Verified |
+| M3 twelve questions | docs/business_answers.md, answer_check.csv, Business Questions page | Verified |
+| M4 experiment | outputs/experiments, Experiment Intelligence page | Verified |
+| M5 dashboard | Live URL, docs/evidence | Deployed; final incognito check of all 8 pages pending |
+| M6 CFO memo | reports/CFO_memo.pdf (one page) | Implemented; awaiting your review |
+| M7 AI judgment | reports/AI_judgment_report.pdf | Implemented; awaiting your review |
+| Full report | reports/Zippto_report.pdf | Implemented; shorter than the 23-section plan in row D1 |
+| Bonus B1-B3 | none | Not started |
+| CI workflow (T2) | none | Not started |
+| Submission description and final audit | none | Not started |
+
+The detailed rows below are the original plan. Where the two differ, this table is current.
+O1 is resolved (the official questions were received). O2 is still open.
+
 ## Open items
 
 | ID | Missing or to confirm | Blocks |
@@ -16,7 +35,7 @@ Status values: NS = not started, IP = in progress, V = verified (needs evidence 
 | O4 | Cost key is `packaging_cost_per_order` in the file, `packaging_cost_per_order_inr` in the prompt | Use the file |
 | O5 | No items table in the ZIP | Item-level analysis is out of scope |
 
-## M1 Data quality (12 points). All NS
+## M1 Data quality (12 points)
 
 | ID | Requirement | Step | Implementation | Test | Ev |
 |---|---|---|---|---|---|
@@ -31,7 +50,7 @@ Status values: NS = not started, IP = in progress, V = verified (needs evidence 
 | M1.9 | Issue register (issue, rule, rows affected, fix, before, after, impact) and decision log | 11 | docs | test_reconciliation.py | data_quality_report.md |
 | M1.10 | Clean tables, data dictionary, automated checks, row and money reconciliation | 10-11 | sql/marts, scripts | full pipeline run | reconciliation.json |
 
-## M2 Unit economics (18 points). All NS
+## M2 Unit economics (18 points)
 
 | ID | Requirement | Step | Implementation | Test | Ev |
 |---|---|---|---|---|---|
@@ -43,14 +62,14 @@ Status values: NS = not started, IP = in progress, V = verified (needs evidence 
 | M2.6 | Margin-positive, profitable and losing cities, best hours, weak stores, free-delivery effect, break-even volume and AOV, sensitivity | 15 | src/economics | test_breakeven.py | economics summary |
 | M2.7 | Validation cases: positive, negative, refund, free, paid, night, day, zero-order night, allocation, lookup, reconciliation | 16 | tests | pytest | test log |
 
-## M3 Business questions (20 points). BL on O1
+## M3 Business questions (20 points)
 
 | ID | Requirement | Step | Implementation | Test | Ev |
 |---|---|---|---|---|---|
 | M3.01-M3.12 | One row each once received: exact text, objective, metric, tables, filters, SQL file q01-q12, result, interpretation, recommendation, limitations | 17-18 | sql/business_questions | test_questions.py | outputs/business_answers |
 | M3.13 | Independent check of every result; final 12-answer table in report | 19 | docs | second-method comparison | answer_register.md |
 
-## M4 Experiment (20 points). All NS
+## M4 Experiment (20 points)
 
 | ID | Requirement | Step | Implementation | Test | Ev |
 |---|---|---|---|---|---|
@@ -64,7 +83,7 @@ Status values: NS = not started, IP = in progress, V = verified (needs evidence 
 | M4.8 | Sensitivity: refunds, outliers, windows, clustering, imbalance, missing data, contamination, timezone, cost allocation | 26 | same | test_sensitivity.py | sensitivity.csv |
 | M4.9 | Limitations, how it could be wrong, business interpretation | 26 | docs | review | experiment_report.md |
 
-## M5 Live dashboard (12 points). All NS
+## M5 Live dashboard (12 points)
 
 | ID | Requirement | Step | Implementation | Test | Ev |
 |---|---|---|---|---|---|
@@ -83,7 +102,7 @@ Status values: NS = not started, IP = in progress, V = verified (needs evidence 
 | M5.13 | Drill City > Store > Store-night > Order, paged tables, CSV export | 37 | pages | test_drilldown.py | checklist |
 | M5.14 | Every page and filter, empty cases, mobile, incognito, refresh, restart | 38, 46 | tests | AppTest + manual | checklist |
 
-## M6 CFO memo (10 points) and M7 AI judgment (8 points). All NS
+## M6 CFO memo (10 points) and M7 AI judgment (8 points)
 
 | ID | Requirement | Step | Test | Ev |
 |---|---|---|---|---|
@@ -92,7 +111,7 @@ Status values: NS = not started, IP = in progress, V = verified (needs evidence 
 | M7.1 | Where AI helped, what it generated, checks, accepted, rejected, one real AI error with detection and fix, human judgment | 1 onward, 44 | log review | docs/ai_usage_log.md |
 | M7.2 | How SQL, cleaning, formulas, statistics and dashboard were verified | 44 | evidence links | AI judgment report |
 
-## Bonus (up to 30). All NS, after mandatory work
+## Bonus (up to 30), after mandatory work
 
 | ID | Requirement | Step | Test | Ev |
 |---|---|---|---|---|
@@ -100,7 +119,7 @@ Status values: NS = not started, IP = in progress, V = verified (needs evidence 
 | B2 | 4-week city forecast: seasonal naive, model, rolling-origin, MAE, RMSE, WAPE, intervals, assumptions, limits | 40 | test_forecast_leakage.py | backtest |
 | B3 | Ask the data: local, deterministic, read-only, allow-list, shows SQL, definition, result, limits | 41 | test_ask.py | live URL |
 
-## Testing, documentation, repository, deployment, submission. All NS
+## Testing, documentation, repository, deployment, submission
 
 | ID | Requirement | Step | Validation / evidence |
 |---|---|---|---|

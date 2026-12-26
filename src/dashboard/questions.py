@@ -19,13 +19,21 @@ def load_answers(path: Path = ROOT / "docs" / "business_answers.md") -> list[dic
     return rows
 
 
+def plain_numbers(check: pd.DataFrame) -> pd.DataFrame:
+    """Show np.float64(475.08) as 475.08. Display only; the file is unchanged."""
+    check = check.copy()
+    check["pandas_check"] = check["pandas_check"].astype(str).str.replace(
+        r"np\.float64\(([^)]*)\)", r"\1", regex=True)
+    return check
+
+
 def render() -> None:
     st.title("Business Questions")
     st.caption("All 12 answers, using cleaned data and each question's stated window. "
                "The sidebar filters do not apply here.")
     try:
         rows = load_answers()
-        check = pd.read_csv(ANSWERS / "answer_check.csv")
+        check = plain_numbers(pd.read_csv(ANSWERS / "answer_check.csv"))
         queries = {row["number"]: (ROOT / row["sql"]).read_text(encoding="utf-8") for row in rows}
     except (OSError, ValueError) as error:
         st.error(f"Could not load the business answers: {error}")
