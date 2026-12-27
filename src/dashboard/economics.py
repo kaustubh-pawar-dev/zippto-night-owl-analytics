@@ -3,6 +3,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from src.dashboard import city_band
 from src.dashboard.executive import inr
 from src.dashboard.metrics import GOODS_MARGIN, by_group, summarise
 
@@ -60,3 +61,4 @@ def render(cube: pd.DataFrame, night: pd.DataFrame) -> None:
     st.dataframe(detail.round(2), hide_index=True, width="stretch")
     st.download_button("Download this table (CSV)", detail.to_csv(index=False),
                        "unit_economics.csv", "text/csv")
+    city_band.render(cube, night)
