@@ -61,3 +61,4 @@
 - Detected by: AI audit with extra ranking questions.
 - Fix: loss wording now ranks by lowest margin, with a note on the page and 4 new tests.
 - My check: ran the fast suite (241 passed) and checked the question in the browser.
+- Live check: opened every page in an incognito window and checked the loss question on Ask the Data.
