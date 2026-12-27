@@ -148,6 +148,8 @@ Tests that need the raw data are skipped when it is absent.
 The dataset is not included. Place `zippto_night_owl_v1.zip` in `data/raw/`, then:
 
     .\.venv\Scripts\python.exe -m src.pipeline
+    .\.venv\Scripts\python.exe -m src.economics.orders
+    .\.venv\Scripts\python.exe -m src.economics.store_nights
     .\.venv\Scripts\python.exe -m src.dashboard.data_prep
 
 See [DATA_NOTICE.md](DATA_NOTICE.md) for what derived data is shared and why.

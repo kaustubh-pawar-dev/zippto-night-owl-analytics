@@ -9,7 +9,8 @@ from src.config import Settings
 def impact_numbers(settings: Settings) -> dict:
     """Measure what would go wrong if two of the fixes were skipped."""
     staged = pd.read_parquet(settings.processed_dir / "stg_orders.parquet")
-    orders = staged.drop_duplicates("order_id")
+    # Sort first so the app record is kept, matching the pipeline, on every rebuild.
+    orders = staged.sort_values(["order_id", "source_system"]).drop_duplicates("order_id")
     legacy = orders[
         (orders["source_system"] == "legacy_pos")
         & ~orders["is_test"]

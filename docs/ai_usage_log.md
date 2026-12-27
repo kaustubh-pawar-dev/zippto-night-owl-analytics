@@ -62,3 +62,9 @@
 - Fix: loss wording now ranks by lowest margin, with a note on the page and 4 new tests.
 - My check: ran the fast suite (241 passed) and checked the question in the browser.
 - Live check: opened every page in an incognito window and checked the loss question on Ask the Data.
+
+## 2026-12-27, final audit fixes
+- AI mistake: one data quality impact count (legacy orders mis-flagged for night) depended on row order, giving 16,167 and 16,163 on different builds.
+- Also found: the README rebuild steps left out the two economics commands.
+- Detected by: AI audit rebuilding from the raw data.
+- Fix: sort before removing repeated IDs (16,043) and add the missing commands.

@@ -1,6 +1,6 @@
 # Metric definitions
 
-Version 1. To be rechecked against the 12 business questions.
+Version 2. **Headline margin figures** (for example night INR -21.52 and day INR 97.17) follow the cost sheet formula: 22% x (GMV - discount) + delivery fee, less costs. Refunds are not subtracted. The **after refunds** figures (night INR -24.36, day INR 94.88) also subtract refunds, as in the net revenue definition below.
 
 ## Order economics
 | Term | Definition |
