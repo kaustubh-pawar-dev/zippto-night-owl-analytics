@@ -83,6 +83,40 @@ To rebuild the forecast files:
     .\.venv\Scripts\python.exe -m src.analytics.forecast_backtest
     .\.venv\Scripts\python.exe -m src.analytics.forecast_outlook
 
+## Ask the Data (bonus)
+
+The **Ask the Data** page answers plain-English questions about delivered orders. It is rule-based, not a language model, and needs no API key.
+
+**Measures:** orders, GMV, net GMV, average order value, contribution margin (total or per order), refund rate, on-time rate, night order share, active customers and repeat rate.
+
+**Filters:** city, date or date range, week, hour band, night or day, experiment group, and before or since launch. If a question names no date or period, the answer usually covers the period since launch and says so. A weekly breakdown covers all weeks.
+
+**Saved results:** it can also quote the 12 assessment answers (for example `q10`), the saved night demand forecast and the saved free delivery experiment results.
+
+Example questions:
+
+- Which city has the most negative margin per night order?
+- Contribution margin night vs day
+- GMV in Mumbai from 1 October to 7 October
+- Weekly orders
+- Repeat rate for night orders
+- Did free delivery work?
+
+**How it stays safe.**
+
+- A question with a word it cannot account for is declined, not guessed.
+- Question text never becomes SQL. Queries come from fixed templates, column names are checked against allow-lists and filter values are bound as parameters.
+- The in-memory DuckDB connection has external access disabled and its configuration locked. Customer keys are used only for counting and are not shown.
+- Calculated answers show the definition, supporting figures and query under "How this was calculated".
+
+**Limits.**
+
+- One measure, one date range and one breakdown per question. Follow-ups such as "and Mumbai?" are not read.
+- Customer measures need whole weeks, Monday to Sunday.
+- The sidebar filters do not apply; name the filter in the question.
+- Only English wording that matches its vocabulary is understood, so some reasonable questions are declined.
+- Filtered experiment group figures are descriptive, not an experiment test.
+
 ## How it works
 
 Raw files → Python ingestion → DuckDB SQL cleaning and marts → pandas checks → Parquet tables → Streamlit and Plotly dashboard.

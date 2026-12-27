@@ -3,7 +3,7 @@ from collections.abc import Callable
 
 import streamlit as st
 
-from src.dashboard import (customers, daytime, decision, delivery, economics, executive,
+from src.dashboard import (ask, customers, daytime, decision, delivery, economics, executive,
                            experiment, forecast, quality, questions)
 from src.dashboard.metrics import apply_filters, load_tables
 
@@ -92,4 +92,5 @@ st.navigation([
     st.Page(quality.render, title="Data Quality", url_path="data_quality"),
     st.Page(questions.render, title="Business Questions", url_path="questions"),
     st.Page(cfo_decision, title="CFO Decision Centre"),
+    st.Page(ask.render, title="Ask the Data", url_path="ask"),
 ]).run()

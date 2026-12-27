@@ -50,3 +50,14 @@
 - Detected by: AI review of my browser screenshots.
 - Fix: one fixed colour per city, with a test.
 - My check: ran the page tests and the fast suite, and checked the first version of the page in the browser.
+
+## 2026-12-27, Bonus B3: Ask the Data
+- AI provided (Claude): src/analytics/ask_parser.py, src/analytics/ask_engine.py, src/dashboard/ask.py, tests/test_ask.py, the app.py page integration, the page count update in tests/test_daytime_page.py and this documentation.
+- Design: the page is rule-based and calls no language model. Question text never becomes SQL.
+- AI mistake: the first margin definition shown to users left out the 22% refund term that the calculation includes.
+- Fix: the definition now states the term.
+- My check: ran the fast suite (237 passed) and the slow suite (27 passed) locally.
+- AI mistake: ranking questions worded as "loss" gave the reverse answer, for example naming Bengaluru as the highest loss per night order.
+- Detected by: AI audit with extra ranking questions.
+- Fix: loss wording now ranks by lowest margin, with a note on the page and 4 new tests.
+- My check: ran the fast suite (241 passed) and checked the question in the browser.
