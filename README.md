@@ -39,6 +39,50 @@ Selecting on earlier orders makes a fall likely for both groups, so compare the 
 
 This is observational: customers chose whether to order at night, so a gap is not proof that night delivery caused it. The never-night group includes customers with no orders. No significance test was run.
 
+## Night demand forecast (bonus)
+
+How many delivered night orders might each city see in the four weeks after the observed data? A night order is one placed from 00:00 to 04:00 IST. The series covers 56 days (28 September to 22 November 2026), four cities and 29,343 delivered night orders, with zero-order days kept.
+
+This is a **retrospective forecast** for 23 November to 20 December 2026. That period has passed and its actual orders are not in the data, so the accuracy for it is unknown.
+
+**Method selection.** Six methods were trained on the first 14, 21 and 28 days and each tested on the following 28 days. The rule starts with the simplest method and switches to a more complex one only if it lowers city-level WAPE by at least 5% and wins at least two of the three windows. The 7-day moving average was selected.
+
+| Method (mean of three windows) | City MAE | City RMSE | City WAPE | City bias | All-city WAPE |
+|---|---|---|---|---|---|
+| Last value | 12.24 | 15.91 | 9.54% | +4.27% | 5.16% |
+| **7-day moving average** | **9.44** | **12.47** | **7.36%** | **+3.15%** | **4.52%** |
+| Seasonal naive | 12.31 | 16.19 | 9.59% | +3.15% | 5.39% |
+| Weekday average | 11.79 | 15.54 | 9.19% | +6.30% | 6.52% |
+| Exponential smoothing | 11.07 | 14.45 | 8.62% | +6.61% | 6.76% |
+| Damped trend | 10.38 | 13.52 | 8.09% | +0.79% | 4.25% |
+
+Damped trend has a slightly lower all-city WAPE, but the method is selected on city-level WAPE.
+
+**Forecast**
+
+| City | Daily forecast | Approximate daily 80% range | Four-week total |
+|---|---|---|---|
+| Bengaluru | 174.7 | 148.2 to 184.2 | 4,892 |
+| Mumbai | 158.7 | 140.4 to 172.7 | 4,444 |
+| Gurugram | 88.4 | 73.5 to 92.3 | 2,476 |
+| Hyderabad | 83.6 | 70.7 to 90.4 | 2,340 |
+| All cities | 505.4 | Not shown | 14,152 |
+
+**Range check.** A range is built from the errors of two windows and tested on the third. It is shown only if pooled coverage is between 70% and 90%. Single-city coverage was 74.4% (shown); all-city coverage was 64.3% (not shown). Coverage was much weaker in the latest window (trained on 28 days): 53.6% to 75.0% by city and 35.7% for all cities.
+
+**Limits.**
+
+- Eight weeks of data cannot establish monthly or yearly seasonality.
+- The forecast is flat and does not model weekdays, holidays or promotions.
+- Backtest windows overlap, and the method was chosen on the same windows used to score it, so errors may be optimistic.
+- Ranges are approximate, not guaranteed intervals, and daily ranges cannot be added into a four-week range.
+
+To rebuild the forecast files:
+
+    .\.venv\Scripts\python.exe -m src.analytics.night_forecast
+    .\.venv\Scripts\python.exe -m src.analytics.forecast_backtest
+    .\.venv\Scripts\python.exe -m src.analytics.forecast_outlook
+
 ## How it works
 
 Raw files → Python ingestion → DuckDB SQL cleaning and marts → pandas checks → Parquet tables → Streamlit and Plotly dashboard.

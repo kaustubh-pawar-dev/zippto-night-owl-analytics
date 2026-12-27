@@ -37,3 +37,16 @@
 - Detected by: AI recalculation from summary.csv while reviewing my browser screenshots.
 - Fix: documentation reports both views separately for all cities; no code change.
 - My check: ran the tests, checked the page in the browser and downloaded the CSV, which AI compared with the summary data.
+
+
+## 2026-12-27, Bonus B2 steps 1-3: demand series, backtest and forecast
+- AI assistance (Claude): helped implement src/analytics/night_forecast.py (daily demand aggregation), src/analytics/forecast_backtest.py (chronological backtesting and model comparison) and src/analytics/forecast_outlook.py (four-week forecast and approximate ranges).
+- My check: ran the commands and tests locally and reviewed the generated outputs.
+
+## 2026-12-27, Bonus B2: forecast dashboard page and documentation
+- AI provided (Claude): src/dashboard/forecast.py, tests/test_forecast_page.py, the app.py page integration, the page count update in tests/test_daytime_page.py and this documentation.
+- AI review of the earlier forecast steps: reran the tests and regenerated the outputs. Found that pooled range coverage (74.4%) hides weaker coverage in the latest window; this is now stated on the page and in the README.
+- AI mistake: the first version of the chart used default colours, so two cities were both blue and a city's colour changed with the filter.
+- Detected by: AI review of my browser screenshots.
+- Fix: one fixed colour per city, with a test.
+- My check: ran the page tests and the fast suite, and checked the first version of the page in the browser.

@@ -45,9 +45,9 @@ def test_missing_summary_shows_an_error(monkeypatch, tmp_path):
     assert not app.exception and len(app.error) == 1
 
 
-def test_app_has_nine_pages_and_still_runs():
+def test_app_has_ten_pages_and_still_runs():
     source = (ROOT / "app.py").read_text(encoding="utf-8")
-    assert source.count("st.Page(") == 9
+    assert source.count("st.Page(") == 10
     assert 'title="Daytime Habit Analysis"' in source
     app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=120).run()
     assert not app.exception

@@ -19,7 +19,8 @@ Status values: NS = not started, IP = in progress, V = verified (needs evidence 
 | M7 AI judgment | reports/AI_judgment_report.pdf | Verified; personal-contribution statements confirmed by the author |
 | Full report | reports/Zippto_report.md | Verified public access; shorter than the 23-section plan in row D1 |
 | Bonus B1 daytime habit | outputs/daytime_habit/summary.csv, test_daytime_habit.py, test_daytime_page.py | Verified locally and on the live dashboard |
-| Bonus B2-B3 | none | Not started |
+| Bonus B2 four-week forecast | outputs/forecast, test_forecast.py, test_forecast_leakage.py, test_forecast_outlook.py, test_forecast_page.py | Verified locally (fast suite: 178 passed, 27 slow tests deselected). Live deployment not verified |
+| Bonus B3 | none | Not started |
 | CI workflow (T2) | none | Not started |
 | Submission description and final audit | Final audit checks | In progress: description drafted; audit checks D1-D8 done; portal brief not checked |
 
@@ -164,3 +165,5 @@ One step per reply, wait for NEXT, complete code, PowerShell, no placeholders or
 - 2026-12-22: Steps 17-24 verified from GitHub (commit ebcfba8, 85 tests). Step 25 finds the night-order uplift fades from +36.6% in week 1 to about 0% in week 8; the earlier 8-week average (+14.9%) must be reported with this caveat, including the Q12 caveat in docs/business_answers.md.
 - 2026-12-27: Bonus B1 checked locally: 30 tests passed across four test files, page checked in browser, all-customers CSV download matched. Live deployment not verified.
 - 2026-12-27: Bonus B1 pushed (b34798a) and checked in live incognito: page loads, both customer views match, CSV download matched.
+
+- 2026-12-27: Bonus B2 checked locally: forecast page added as the tenth page, 19 page tests and 178 fast tests passed. Page checked in browser for all cities, Mumbai, and Mumbai with Gurugram, before a chart colour and table heading fix. Not yet committed or verified live.
