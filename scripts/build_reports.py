@@ -18,6 +18,7 @@ from reportlab.platypus import (PageBreak, Paragraph, Preformatted, SimpleDocTem
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.dashboard.decision import fee_gain, scenarios  # noqa: E402
+from src.dashboard.experiment import PRIMARY, readable_p  # noqa: E402
 from src.dashboard.metrics import load_tables  # noqa: E402
 from src.dashboard.questions import load_answers  # noqa: E402
 
@@ -81,6 +82,35 @@ def memo_blocks() -> list:
     ]
 
 
+def experiment_detail() -> list:
+    """Intervals, p-values, balance and weekly effects, copied from the validated outputs."""
+    def read(name):
+        return pd.read_csv(ROOT / f"outputs/experiments/{name}.csv")
+
+    results = readable_p(read("experiment_results"), ["p_holm"])
+    balance = readable_p(read("balance"), ["p_value", "p_holm"])
+    weekly = read("weekly_effects")
+    weekly = readable_p(weekly[weekly["metric"] == PRIMARY].sort_values("week"), ["p_value"])
+    return [
+        ("h3", "Confidence intervals and p-values"),
+        ("p", "95% confidence interval of the lift. p-values are Holm-adjusted."),
+        ("table", [["Metric", "Lift %", "95% interval (%)", "Adjusted p"]] +
+                  [[r.metric, f"{r.rel_lift_pct:.2f}",
+                    f"{r.lift_ci_low:.2f} to {r.lift_ci_high:.2f}", r.p_holm]
+                   for r in results.itertuples()]),
+        ("h3", "Baseline balance before launch"),
+        ("table", [["Measure", "Control", "Free", "Std. difference", "p", "Holm p"]] +
+                  [[r.metric, f"{r.control:.4f}", f"{r.free_delivery:.4f}",
+                    f"{r.std_difference:.4f}", r.p_value, r.p_holm] for r in balance.itertuples()]),
+        ("h3", "Weekly effects: night orders per assigned customer"),
+        ("p", "Difference is free delivery minus control. p-values are not adjusted."),
+        ("table", [["Week", "Control", "Free", "Difference", "95% interval", "Lift %", "p"]] +
+                  [[str(r.week), f"{r.control_mean:.4f}", f"{r.treatment_mean:.4f}",
+                    f"{r.abs_diff:.4f}", f"{r.ci_low:.4f} to {r.ci_high:.4f}",
+                    f"{r.rel_lift_pct:.2f}", r.p_value] for r in weekly.itertuples()]),
+    ]
+
+
 def report_blocks() -> list:
     answers = load_answers()
     experiment = pd.read_csv(ROOT / "outputs/experiments/experiment_results.csv")
@@ -120,6 +150,7 @@ def report_blocks() -> list:
               "about 14.9%. The weekly effect fades to about zero by week 8, so the average must not "
               "be projected forward. Margin below is after refunds and before night store cost."),
         ("table", rows),
+        *experiment_detail(),
         ("h2", "Limitations"),
         ("bullets", [
             "Eight weeks of night service; demand may not be mature.",

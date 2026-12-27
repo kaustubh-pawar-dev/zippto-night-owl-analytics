@@ -155,6 +155,58 @@ Customer-level randomisation, all 42,000 assigned customers, including those wit
 | AOV, all orders | 558.148 | 558.588 | 0.08 | no detectable difference |
 | Margin per order, all orders | 88.941 | 84.360 | -5.15 | lower (material) |
 
+### Confidence intervals and p-values
+
+95% confidence interval of the lift. p-values are Holm-adjusted.
+
+| Metric | Lift % | 95% interval (%) | Adjusted p |
+|---|---|---|---|
+| Night conversion (>=1 night order) | 1.67 | -1.99 to 5.28 | 0.7546 |
+| Night orders per assigned customer | 14.85 | 10.09 to 19.43 | <0.0001 |
+| All margin per assigned customer | -2.14 | -3.80 to -0.47 | 0.0419 |
+| AOV, night orders | 0.21 | -0.91 to 1.41 | 0.7546 |
+| Night repeat (>=2 night orders, of assigned) | 7.59 | 3.35 to 11.74 | 0.0016 |
+| Day orders per assigned customer | 0.95 | -0.72 to 2.74 | 0.8255 |
+| All orders per assigned customer | 3.17 | 1.63 to 4.83 | 0.0007 |
+| Purchase conversion (>=1 order, any time) | 0.05 | -0.61 to 0.74 | 1.0000 |
+| Night GMV per assigned customer | 15.10 | 10.09 to 20.02 | <0.0001 |
+| Night fee revenue per assigned customer | -100.00 | -100.00 to -100.00 | <0.0001 |
+| Night margin per assigned customer | -33.13 | -36.40 to -29.80 | <0.0001 |
+| All GMV per assigned customer | 3.25 | 1.62 to 4.96 | 0.0007 |
+| Margin per night order | -41.77 | -43.36 to -40.12 | <0.0001 |
+| Fee revenue per night order | -100.00 | -100.00 to -100.00 | <0.0001 |
+| AOV, all orders | 0.08 | -0.39 to 0.54 | 1.0000 |
+| Margin per order, all orders | -5.15 | -5.86 to -4.46 | <0.0001 |
+
+### Baseline balance before launch
+
+| Measure | Control | Free | Std. difference | p | Holm p |
+|---|---|---|---|---|---|
+| Delivered orders per customer, 8 pre-launch weeks | 3.4141 | 3.4076 | -0.0021 | 0.8257 | 1.0000 |
+| GMV per customer, pre-launch (INR) | 1972.9106 | 1961.7794 | -0.0061 | 0.5337 | 1.0000 |
+| Contribution margin per customer, pre-launch (INR) | 325.9711 | 323.3703 | -0.0083 | 0.3934 | 1.0000 |
+| Days from signup to assignment | 256.5688 | 253.6172 | -0.0255 | 0.0088 | 0.0704 |
+| Placed at least one pre-launch order | 0.8577 | 0.8682 | 0.0306 | 0.0017 | 0.0153 |
+| Share in Bengaluru | 0.3406 | 0.3439 | 0.0069 | 0.4784 | 1.0000 |
+| Share in Gurugram | 0.1817 | 0.1767 | -0.0129 | 0.1852 | 1.0000 |
+| Share in Hyderabad | 0.1785 | 0.1767 | -0.0048 | 0.6203 | 1.0000 |
+| Share in Mumbai | 0.2992 | 0.3027 | 0.0077 | 0.4311 | 1.0000 |
+
+### Weekly effects: night orders per assigned customer
+
+Difference is free delivery minus control. p-values are not adjusted.
+
+| Week | Control | Free | Difference | 95% interval | Lift % | p |
+|---|---|---|---|---|---|---|
+| 1 | 0.0794 | 0.1084 | 0.0290 | 0.0222 to 0.0358 | 36.57 | <0.0001 |
+| 2 | 0.0789 | 0.1003 | 0.0214 | 0.0149 to 0.0280 | 27.19 | <0.0001 |
+| 3 | 0.0851 | 0.0954 | 0.0103 | 0.0037 to 0.0169 | 12.05 | 0.0023 |
+| 4 | 0.0790 | 0.0904 | 0.0114 | 0.0051 to 0.0177 | 14.42 | 0.0004 |
+| 5 | 0.0801 | 0.0883 | 0.0082 | 0.0019 to 0.0145 | 10.19 | 0.0112 |
+| 6 | 0.0815 | 0.0917 | 0.0102 | 0.0038 to 0.0166 | 12.51 | 0.0017 |
+| 7 | 0.0819 | 0.0880 | 0.0061 | -0.0003 to 0.0125 | 7.47 | 0.0620 |
+| 8 | 0.0843 | 0.0842 | -0.0000 | -0.0063 to 0.0063 | -0.03 | 0.9940 |
+
 ## Limitations
 
 - Eight weeks of night service; demand may not be mature.
