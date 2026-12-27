@@ -30,3 +30,10 @@
 - AI mistake: the first draft kept whichever raw timestamp appeared first in the file for orders logged by both systems (1,547 orders). Which row came first can differ between machines.
 - Detected by: the same scenario gave 13.54% on my machine and 13.51% on the reviewer's copy; tracing the difference found the order-dependent step.
 - Fix: sort by order, source system and timestamp first, so the app record is kept, matching the pipeline. Shuffling the rows no longer changes the result.
+
+## 2026-12-27, Bonus B1: daytime habit analysis
+- AI provided: src/analytics/daytime_habit.py, tests/test_daytime_habit.py, src/dashboard/daytime.py, tests/test_daytime_page.py, the app.py page integration and documentation wording.
+- Error found: handover notes labelled Mumbai, "Ordered by day before launch" figures as the all-customers results.
+- Detected by: AI recalculation from summary.csv while reviewing my browser screenshots.
+- Fix: documentation reports both views separately for all cities; no code change.
+- My check: ran the tests, checked the page in the browser and downloaded the CSV, which AI compared with the summary data.

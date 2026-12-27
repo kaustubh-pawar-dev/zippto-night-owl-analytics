@@ -1,0 +1,65 @@
+view,city,experiment_group,cohort,period,customers,active_customers,repeat_customers,orders,gmv,cm,cm_after_refunds
+All customers,Bengaluru,control,Night customers,Before launch,1541,1343,1059,5195,3002579.75,507521.0,493784.28
+All customers,Bengaluru,control,Night customers,After launch,1541,1324,1045,5130,2955767.33,500507.1,488307.83
+All customers,Bengaluru,control,Never-night customers,Before launch,5578,4708,3761,18711,10814695.59,1828469.45,1785280.27
+All customers,Bengaluru,control,Never-night customers,After launch,5578,4798,3836,18617,10603971.89,1784784.83,1742840.1
+All customers,Bengaluru,free_delivery,Night customers,Before launch,1548,1344,1095,5241,3008383.27,507567.24,495479.07
+All customers,Bengaluru,free_delivery,Night customers,After launch,1548,1340,1100,5397,3133517.36,530402.64,517578.54
+All customers,Bengaluru,free_delivery,Never-night customers,Before launch,5707,4963,3923,19239,11085588.98,1873626.28,1827587.43
+All customers,Bengaluru,free_delivery,Never-night customers,After launch,5707,4931,3938,19535,11269045.87,1905400.8,1859871.5
+All customers,Gurugram,control,Night customers,Before launch,780,669,536,2662,1544766.21,261264.11,254383.36
+All customers,Gurugram,control,Night customers,After launch,780,669,529,2560,1461493.6,246119.36,239823.99
+All customers,Gurugram,control,Never-night customers,Before launch,3018,2598,2088,10337,5968617.53,1009609.32,986417.07
+All customers,Gurugram,control,Never-night customers,After launch,3018,2644,2109,10347,5989201.38,1013388.66,990467.82
+All customers,Gurugram,free_delivery,Night customers,Before launch,803,691,564,2726,1588491.9,268937.71,263189.47
+All customers,Gurugram,free_delivery,Night customers,After launch,803,695,550,2676,1535954.45,259502.16,252513.83
+All customers,Gurugram,free_delivery,Never-night customers,Before launch,2926,2542,2037,10038,5817231.29,984395.24,961589.39
+All customers,Gurugram,free_delivery,Never-night customers,After launch,2926,2549,2049,10187,5895398.93,996791.94,974293.69
+All customers,Hyderabad,control,Night customers,Before launch,787,692,543,2737,1565242.86,263681.01,257738.51
+All customers,Hyderabad,control,Night customers,After launch,787,676,549,2761,1570961.72,264475.54,258097.38
+All customers,Hyderabad,control,Never-night customers,Before launch,2944,2534,1998,10119,5820593.8,982756.64,961648.69
+All customers,Hyderabad,control,Never-night customers,After launch,2944,2559,2033,10257,5893253.27,994948.83,972313.49
+All customers,Hyderabad,free_delivery,Night customers,Before launch,773,662,515,2570,1472338.98,248009.74,242146.21
+All customers,Hyderabad,free_delivery,Night customers,After launch,773,666,505,2492,1425481.6,240275.09,234000.9
+All customers,Hyderabad,free_delivery,Never-night customers,Before launch,2954,2557,2054,9976,5733343.51,968468.32,945191.12
+All customers,Hyderabad,free_delivery,Never-night customers,After launch,2954,2583,2059,10071,5823094.43,985149.54,963464.67
+All customers,Mumbai,control,Night customers,Before launch,1318,1143,930,4698,2747383.43,465562.72,454750.91
+All customers,Mumbai,control,Night customers,After launch,1318,1146,931,4657,2696336.64,457281.08,446652.43
+All customers,Mumbai,control,Never-night customers,Before launch,4936,4240,3379,16903,9773898.86,1653399.73,1619443.95
+All customers,Mumbai,control,Never-night customers,After launch,4936,4271,3477,17183,9879380.39,1668285.48,1626968.73
+All customers,Mumbai,free_delivery,Night customers,Before launch,1418,1231,1026,5146,2926809.11,492378.28,480122.31
+All customers,Mumbai,free_delivery,Night customers,After launch,1418,1224,1015,5169,2946139.98,495690.31,484807.21
+All customers,Mumbai,free_delivery,Never-night customers,Before launch,4969,4327,3439,16957,9757435.69,1648456.86,1607161.69
+All customers,Mumbai,free_delivery,Never-night customers,After launch,4969,4277,3430,17344,9984652.34,1687310.4,1647479.44
+Ordered by day before launch,Bengaluru,control,Night customers,Before launch,1343,1343,1059,5195,3002579.75,507521.0,493784.28
+Ordered by day before launch,Bengaluru,control,Night customers,After launch,1343,1201,992,4906,2828851.71,479048.96,467588.51
+Ordered by day before launch,Bengaluru,control,Never-night customers,Before launch,4708,4708,3761,18711,10814695.59,1828469.45,1785280.27
+Ordered by day before launch,Bengaluru,control,Never-night customers,After launch,4708,4256,3541,17524,9968585.16,1677139.06,1637402.56
+Ordered by day before launch,Bengaluru,free_delivery,Night customers,Before launch,1344,1344,1095,5241,3008383.27,507567.24,495479.07
+Ordered by day before launch,Bengaluru,free_delivery,Night customers,After launch,1344,1225,1034,5163,2985686.19,504801.42,492591.22
+Ordered by day before launch,Bengaluru,free_delivery,Never-night customers,Before launch,4963,4963,3923,19239,11085588.98,1873626.28,1827587.43
+Ordered by day before launch,Bengaluru,free_delivery,Never-night customers,After launch,4963,4455,3686,18556,10695173.97,1808053.18,1764912.92
+Ordered by day before launch,Gurugram,control,Night customers,Before launch,669,669,536,2662,1544766.21,261264.11,254383.36
+Ordered by day before launch,Gurugram,control,Night customers,After launch,669,606,496,2435,1395241.61,235314.09,229613.46
+Ordered by day before launch,Gurugram,control,Never-night customers,Before launch,2598,2598,2088,10337,5968617.53,1009609.32,986417.07
+Ordered by day before launch,Gurugram,control,Never-night customers,After launch,2598,2365,1975,9806,5681800.72,961735.57,940410.12
+Ordered by day before launch,Gurugram,free_delivery,Night customers,Before launch,691,691,564,2726,1588491.9,268937.71,263189.47
+Ordered by day before launch,Gurugram,free_delivery,Night customers,After launch,691,626,510,2537,1458934.06,246691.26,240289.0
+Ordered by day before launch,Gurugram,free_delivery,Never-night customers,Before launch,2542,2542,2037,10038,5817231.29,984395.24,961589.39
+Ordered by day before launch,Gurugram,free_delivery,Never-night customers,After launch,2542,2305,1926,9705,5613860.13,949316.01,927765.55
+Ordered by day before launch,Hyderabad,control,Night customers,Before launch,692,692,543,2737,1565242.86,263681.01,257738.51
+Ordered by day before launch,Hyderabad,control,Night customers,After launch,692,618,512,2628,1491012.24,250815.7,244723.16
+Ordered by day before launch,Hyderabad,control,Never-night customers,Before launch,2534,2534,1998,10119,5820593.8,982756.64,961648.69
+Ordered by day before launch,Hyderabad,control,Never-night customers,After launch,2534,2289,1894,9731,5599012.94,945499.4,923648.3
+Ordered by day before launch,Hyderabad,free_delivery,Night customers,Before launch,662,662,515,2570,1472338.98,248009.74,242146.21
+Ordered by day before launch,Hyderabad,free_delivery,Night customers,After launch,662,598,471,2362,1352134.41,227910.43,221787.12
+Ordered by day before launch,Hyderabad,free_delivery,Never-night customers,Before launch,2557,2557,2054,9976,5733343.51,968468.32,945191.12
+Ordered by day before launch,Hyderabad,free_delivery,Never-night customers,After launch,2557,2319,1908,9551,5520490.62,933856.07,913002.24
+Ordered by day before launch,Mumbai,control,Night customers,Before launch,1143,1143,930,4698,2747383.43,465562.72,454750.91
+Ordered by day before launch,Mumbai,control,Night customers,After launch,1143,1035,873,4437,2568535.84,435510.85,425134.7
+Ordered by day before launch,Mumbai,control,Never-night customers,Before launch,4240,4240,3379,16903,9773898.86,1653399.73,1619443.95
+Ordered by day before launch,Mumbai,control,Never-night customers,After launch,4240,3842,3253,16281,9347155.88,1577527.11,1538765.13
+Ordered by day before launch,Mumbai,free_delivery,Night customers,Before launch,1231,1231,1026,5146,2926809.11,492378.28,480122.31
+Ordered by day before launch,Mumbai,free_delivery,Night customers,After launch,1231,1123,958,4928,2814823.02,473912.76,463475.85
+Ordered by day before launch,Mumbai,free_delivery,Never-night customers,Before launch,4327,4327,3439,16957,9757435.69,1648456.86,1607161.69
+Ordered by day before launch,Mumbai,free_delivery,Never-night customers,After launch,4327,3884,3223,16550,9520809.85,1608567.64,1570266.83

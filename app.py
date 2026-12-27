@@ -3,8 +3,8 @@ from collections.abc import Callable
 
 import streamlit as st
 
-from src.dashboard import (customers, decision, delivery, economics, executive, experiment,
-                           quality, questions)
+from src.dashboard import (customers, daytime, decision, delivery, economics, executive,
+                           experiment, quality, questions)
 from src.dashboard.metrics import apply_filters, load_tables
 
 st.set_page_config(page_title="Zippto Night Owl", page_icon="🌙", layout="wide")
@@ -57,6 +57,10 @@ def customer_behaviour() -> None:
     customers.render(selected)
 
 
+def daytime_habit() -> None:
+    daytime.render(tuple(filters["city"]), tuple(filters["experiment_group"]))
+
+
 def delivery_operations() -> None:
     filtered(delivery.render)
 
@@ -78,6 +82,7 @@ st.navigation([
     st.Page(unit_economics, title="Unit Economics"),
     st.Page(experiment.render, title="Experiment Intelligence", url_path="experiment"),
     st.Page(customer_behaviour, title="Customer Behaviour"),
+    st.Page(daytime_habit, title="Daytime Habit Analysis"),
     st.Page(delivery_operations, title="Delivery Operations"),
     st.Page(quality.render, title="Data Quality", url_path="data_quality"),
     st.Page(questions.render, title="Business Questions", url_path="questions"),

@@ -6,7 +6,7 @@ Source: the master prompt. The official portal brief has not been checked yet.
 Status values: NS = not started, IP = in progress, V = verified (needs evidence that you ran), BL = blocked.
 "Ev" = evidence file or link that must exist before a row can be V.
 
-## Status on 26 December 2026
+## Status on 27 December 2026
 
 | Area | Evidence | Status |
 |---|---|---|
@@ -14,11 +14,12 @@ Status values: NS = not started, IP = in progress, V = verified (needs evidence 
 | M2 unit economics | outputs/economics, financial_check.csv, Unit Economics page | Verified |
 | M3 twelve questions | docs/business_answers.md, answer_check.csv, Business Questions page | Verified |
 | M4 experiment | outputs/experiments, Experiment Intelligence page | Verified |
-| M5 dashboard | Live URL, docs/evidence | Verified: all 8 pages locally and in live incognito. Open: live CSV download, phone layout. Not built: date, store, night/day and status filters; order-level drill-down |
+| M5 dashboard | Live URL, docs/evidence | Original 8 pages: verified locally and in live incognito. Ninth page (Daytime Habit Analysis): checked locally only. Open: live CSV download, phone layout. Not built: date, store, night/day and status filters; order-level drill-down |
 | M6 CFO memo | reports/CFO_memo.pdf (one page) | Verified |
 | M7 AI judgment | reports/AI_judgment_report.pdf | Verified; personal-contribution statements confirmed by the author |
 | Full report | reports/Zippto_report.md | Verified public access; shorter than the 23-section plan in row D1 |
-| Bonus B1-B3 | none | Not started |
+| Bonus B1 daytime habit | outputs/daytime_habit/summary.csv, test_daytime_habit.py, test_daytime_page.py | Verified locally; live deployment not verified |
+| Bonus B2-B3 | none | Not started |
 | CI workflow (T2) | none | Not started |
 | Submission description and final audit | Final audit checks | In progress: description drafted; audit checks D1-D8 done; portal brief not checked |
 
@@ -161,3 +162,4 @@ One step per reply, wait for NEXT, complete code, PowerShell, no placeholders or
 - 2026-12-21: Steps 1-16 verified from GitHub (commit c00d141, 57 tests). Dataset v1.1 confirmed identical to v1. Official 12 questions received. Steps 17-18 add q01-q12 SQL, an independent pandas check and docs/business_answers.md (M3 pending final report table).
 
 - 2026-12-22: Steps 17-24 verified from GitHub (commit ebcfba8, 85 tests). Step 25 finds the night-order uplift fades from +36.6% in week 1 to about 0% in week 8; the earlier 8-week average (+14.9%) must be reported with this caveat, including the Q12 caveat in docs/business_answers.md.
+- 2026-12-27: Bonus B1 checked locally: 30 tests passed across four test files, page checked in browser, all-customers CSV download matched. Live deployment not verified.
